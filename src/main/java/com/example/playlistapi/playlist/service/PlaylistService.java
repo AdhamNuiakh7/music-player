@@ -25,6 +25,8 @@ public interface PlaylistService {
 
     PlaylistResponse moveSong(Long playlistId, MoveSongRequest request);
 
+    PlaylistResponse shuffle(Long playlistId, String strategyName);
+
 
 
 

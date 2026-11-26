@@ -15,6 +15,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import com.example.playlistapi.playlist.dto.MoveSongRequest;
+import com.example.playlistapi.playlist.shuffle.ShuffleStrategy;
 
 
 @Service
@@ -22,11 +23,14 @@ public class PlaylistServiceImp implements PlaylistService{
 
     private final PlaylistRepository playlistRepository;
     private final SongRepository songRepository;
+    private final List<ShuffleStrategy> shuffleStrategies ;
 
     public PlaylistServiceImp(PlaylistRepository playlistRepository,
-                              SongRepository songRepository) {
+                              SongRepository songRepository,
+                              List<ShuffleStrategy> shuffleStrategies) {
         this.playlistRepository = playlistRepository;
         this.songRepository = songRepository;
+        this.shuffleStrategies = shuffleStrategies;
     }
 
     @Transactional
@@ -160,6 +164,24 @@ public class PlaylistServiceImp implements PlaylistService{
         }
 
         playlist.moveSong(from, to);
+        return toResponse(playlist);
+    }
+    @Override
+    @Transactional
+    public PlaylistResponse shuffle(Long playlistId, String strategyName) {
+        Playlist playlist = playlistRepository.findById(playlistId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Playlist introuvable"));
+
+        ShuffleStrategy strategy = shuffleStrategies.stream()
+                .filter(candidate -> candidate.name().equals(strategyName))
+                .findFirst()
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST, "Stratégie inconnue : " + strategyName));
+
+        List<Song> shuffledSongs = strategy.shuffle(playlist.getSongs());
+        playlist.replaceSongOrder(shuffledSongs);
+
         return toResponse(playlist);
     }
 }

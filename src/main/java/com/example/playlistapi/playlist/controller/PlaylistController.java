@@ -65,4 +65,10 @@ public class PlaylistController {
         return playlistService.moveSong(id, request);
     }
 
+    @PostMapping("/playlists/{id}/shuffle")
+    public PlaylistResponse shuffle(@PathVariable("id") Long id,
+                                    @RequestParam("strategy") String strategy) {
+        return playlistService.shuffle(id, strategy);
+    }
+
 }

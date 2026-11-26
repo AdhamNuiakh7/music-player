@@ -58,6 +58,11 @@ public class Playlist {
         songs.add(toPosition, song);
     }
 
+    public void replaceSongOrder(List<Song> orderedSongs) {
+        songs.clear();
+        songs.addAll(orderedSongs);
+    }
+
 
 
     public Long getId() {

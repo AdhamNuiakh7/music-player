@@ -21,7 +21,7 @@ public class DemoPlaylist implements CommandLineRunner {
         playlistService.create(new CreatePlaylistRequest(
                 "Sport",
                 "Playlist de démonstration",
-                List.of(3L, 1L, 2L)
+                List.of(3L, 1L, 2L, 4L)
         ));
     }
 }
