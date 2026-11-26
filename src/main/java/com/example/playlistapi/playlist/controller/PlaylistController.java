@@ -15,7 +15,8 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestParam;
 
-@RestController("/playlists")
+@RestController
+@RequestMapping("/playlists")
 public class PlaylistController {
 
     private final PlaylistService playlistService;
@@ -85,9 +86,13 @@ public class PlaylistController {
         return playlistService.shuffle(id, strategy);
     }
 
+    @GetMapping("/{id}/recommendations")
+    public List<SongResponse> recommend(@PathVariable("id") Long id) {
+        return recommendationService.recommend(id);
+    }
 
 
-    @GetMapping("playlists/{id}/export")
+    @GetMapping("/{id}/export")
     public ResponseEntity<Object> export(@PathVariable("id") Long id,
                                          @RequestParam("format") String format) {
         ExportResult result = playlistExportService.export(id, format);
