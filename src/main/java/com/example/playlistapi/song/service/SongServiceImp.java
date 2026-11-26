@@ -18,6 +18,7 @@ public class SongServiceImp implements SongService {
 
     private SongResponse toResponse(Song song) {
         return new SongResponse(
+                song.getId(),
                 song.getTitle(),
                 song.getArtist(),
                 song.getGenre(),
