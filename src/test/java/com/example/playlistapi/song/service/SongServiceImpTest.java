@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.example.playlistapi.song.dto.SongResponse;
 import com.example.playlistapi.song.persistence.entity.Song;
+import com.example.playlistapi.song.persistence.entity.Genre;
 import com.example.playlistapi.song.persistence.repo.SongRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -27,10 +28,10 @@ class SongServiceImpTest {
     @Test
     void getAll_shouldReturnSongsWithTheirIds() {
         Song ocean = mockSong(
-                3L, "Ocean", "Artist B", "POP",
+                3L, "Ocean", "Artist B", Genre.POP,
                 "https://example.com/ocean.mp3");
         Song sunrise = mockSong(
-                1L, "Sunrise", "Artist A", "ROCK",
+                1L, "Sunrise", "Artist A", Genre.ROCK,
                 "https://example.com/sunrise.mp3");
 
         when(songRepository.findAll()).thenReturn(List.of(ocean, sunrise));
@@ -39,10 +40,10 @@ class SongServiceImpTest {
 
         assertThat(result).containsExactly(
                 new SongResponse(
-                        3L, "Ocean", "Artist B", "POP",
+                        3L, "Ocean", "Artist B", Genre.POP,
                         "https://example.com/ocean.mp3"),
                 new SongResponse(
-                        1L, "Sunrise", "Artist A", "ROCK",
+                        1L, "Sunrise", "Artist A", Genre.ROCK,
                         "https://example.com/sunrise.mp3")
         );
     }
@@ -57,7 +58,7 @@ class SongServiceImpTest {
     }
 
     private Song mockSong(Long id, String title, String artist,
-                          String genre, String audioUrl) {
+                          Genre genre, String audioUrl) {
         Song song = mock(Song.class);
         when(song.getId()).thenReturn(id);
         when(song.getTitle()).thenReturn(title);

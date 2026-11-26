@@ -1,6 +1,8 @@
 package com.example.playlistapi.song.persistence.entity;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.EnumType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -14,7 +16,8 @@ public class Song {
 
     private String title;
     private String artist;
-    private String genre;
+    @Enumerated(EnumType.STRING)
+    private Genre genre;
     private String audioUrl;
 
     public Long getId() {
@@ -29,7 +32,7 @@ public class Song {
         return artist;
     }
 
-    public String getGenre() {
+    public Genre getGenre() {
         return genre;
     }
 

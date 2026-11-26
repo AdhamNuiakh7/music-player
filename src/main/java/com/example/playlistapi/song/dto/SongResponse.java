@@ -1,12 +1,12 @@
 package com.example.playlistapi.song.dto;
 
-import java.util.List;
+import com.example.playlistapi.song.persistence.entity.Genre;
 
 public record SongResponse(
         Long id,
         String title,
         String artist,
-        String genre,
+        Genre genre,
         String audioUrl
 ) {
 }
